@@ -33,7 +33,7 @@ export function PageGarage({ src, active, soundUnlocked }: PageGarageProps) {
         <h2 className="font-caveat text-[30px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(-1deg)" }}>
           {garage.title}
         </h2>
-        <p className="mt-1 line-clamp-2 max-w-lg font-neucha text-[14px] leading-[1.25] opacity-70 lg:line-clamp-none lg:text-[18px]">
+        <p className="mt-1 max-w-lg font-neucha text-[14px] leading-normal opacity-70 lg:text-[18px]">
           {garage.subtitle}
         </p>
         <GreenRule className="mt-1.5 h-[6px] w-[120px]" />
