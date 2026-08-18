@@ -1,5 +1,5 @@
 import { invitation } from "../content";
-import { DateRing, ScrollArrow, Squiggle } from "./Doodles";
+import { DateRing, Squiggle } from "./Doodles";
 import { VideoStage } from "./VideoStage";
 
 type PageInvitationProps = {
@@ -10,7 +10,7 @@ type PageInvitationProps = {
 
 export function PageInvitation({ src, active, soundUnlocked }: PageInvitationProps) {
   return (
-    <section className="scene relative flex flex-col pb-14">
+    <section className="scene relative flex flex-col pb-24">
       <VideoStage src={src} active={active} soundUnlocked={soundUnlocked} side="hero" objectPosition="center 42%" />
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-5 py-3">
@@ -59,13 +59,6 @@ export function PageInvitation({ src, active, soundUnlocked }: PageInvitationPro
               style={{ transform: "rotate(1deg)" }}
             >
               {invitation.homeChip}
-            </div>
-          </div>
-
-          <div className="mt-3 hidden flex-col items-center gap-1 lg:mt-5 lg:flex">
-            <div className="font-patrick text-[14px] tracking-wide opacity-50">{invitation.scrollHint}</div>
-            <div className="bounce">
-              <ScrollArrow />
             </div>
           </div>
         </div>

@@ -8,7 +8,7 @@ type NavDotsProps = {
 export function NavDots({ activeIndex, onSelect }: NavDotsProps) {
   return (
     <nav
-      className="fixed bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4 rounded-sm bg-paper/90 px-4 py-2 paper-border-thin sm:bottom-4"
+      className="fixed bottom-2 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 bg-paper/95 px-3 py-1.5 paper-border-thin sm:bottom-3 sm:gap-4 sm:px-4"
       aria-label="Страницы приглашения"
     >
       {PAGE_LABELS.map((label, index) => {

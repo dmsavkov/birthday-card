@@ -1,3 +1,5 @@
+import { type ReactNode } from "react";
+
 type NoteProps = {
   mark: string;
   title: string;
@@ -12,10 +14,10 @@ export function Note({ mark, title, body, rotate, accent = false, echo = false }
 
   return (
     <div
-      className={`w-[92%] paper-border ${background} px-3 py-1.5 shadow-stamp lg:w-[88%] lg:px-4 lg:py-2`}
+      className={`${accent ? "col-span-2 w-fit max-w-full" : "w-fit max-w-full"} paper-border ${background} px-2.5 py-1.5 shadow-stamp lg:px-3`}
       style={{ transform: `rotate(${rotate})` }}
     >
-      <div className="flex gap-2.5">
+      <div className="flex gap-2">
         <span className="mt-0.5 font-patrick text-[15px] leading-none">{mark}</span>
         <div className="flex min-w-0 flex-col">
           <span className={`font-neucha text-[15px] leading-[1.1] lg:text-[17px] ${accent ? "font-bold" : ""}`}>
@@ -30,4 +32,8 @@ export function Note({ mark, title, body, rotate, accent = false, echo = false }
       </div>
     </div>
   );
+}
+
+export function NoteBoard({ children }: { children: ReactNode }) {
+  return <div className="mt-3 grid grid-cols-2 items-start gap-2 lg:mt-5 lg:gap-2.5">{children}</div>;
 }

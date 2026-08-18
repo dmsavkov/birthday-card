@@ -1,6 +1,6 @@
 import { home } from "../content";
 import { HearthOverlay } from "./MotionOverlays";
-import { Note } from "./Note";
+import { Note, NoteBoard } from "./Note";
 import { Squiggle } from "./Doodles";
 import { VideoStage } from "./VideoStage";
 
@@ -14,14 +14,14 @@ type PageHomeProps = {
 
 export function PageHome({ src, active, soundUnlocked }: PageHomeProps) {
   return (
-    <section className="scene relative flex flex-col bg-peach pb-14 lg:flex-row">
-      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 py-3 lg:order-1 lg:max-w-none lg:px-12 lg:py-8">
+    <section className="scene relative flex flex-col bg-peach pb-24 lg:flex-row">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 pb-3 pt-8 lg:order-1 lg:max-w-none lg:px-12 lg:pb-8 lg:pt-12">
         <h2 className="font-caveat text-[28px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(0.8deg)" }}>
           {home.title}
         </h2>
         <p className="mt-1 font-neucha text-[14px] leading-[1.2] opacity-70 lg:text-[18px]">{home.subtitle}</p>
 
-        <div className="mt-3 flex flex-col items-start gap-1.5 lg:mt-5 lg:gap-2">
+        <NoteBoard>
           {home.notes.map((note, index) => (
             <Note
               key={note.title}
@@ -32,8 +32,8 @@ export function PageHome({ src, active, soundUnlocked }: PageHomeProps) {
               echo={note.echo}
             />
           ))}
-          <p className="ml-2 font-patrick text-[12px] opacity-45 lg:text-[13px]">{home.watermelonEcho}</p>
-        </div>
+          <p className="col-span-2 font-patrick text-[12px] opacity-45 lg:text-[13px]">{home.watermelonEcho}</p>
+        </NoteBoard>
 
         <div className="relative mt-3 self-center lg:mt-6">
           <div className="bg-white px-5 py-3 text-center paper-border shadow-stampLg lg:px-6 lg:py-4" style={{ transform: "rotate(1deg)" }}>
