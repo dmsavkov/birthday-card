@@ -8,35 +8,30 @@ type NavDotsProps = {
 export function NavDots({ activeIndex, onSelect }: NavDotsProps) {
   return (
     <nav
-      className="fixed right-3 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-4 sm:right-4"
+      className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex flex-col items-center gap-1.5 md:bottom-4"
       aria-label="Страницы приглашения"
     >
-      {PAGE_LABELS.map((label, index) => {
-        const isActive = index === activeIndex;
-        return (
-          <button
-            key={label}
-            type="button"
-            onClick={() => onSelect(index)}
-            className="group relative flex items-center justify-center"
-            aria-label={`Перейти: ${label}`}
-            aria-current={isActive ? "page" : undefined}
-          >
-            <span
-              className={`flex h-4 w-4 items-center justify-center paper-border-thin transition-all duration-300 ${
-                isActive ? "scale-110 bg-ink" : "bg-paper hover:scale-110"
-              }`}
+      <p className="font-patrick text-[13px] tracking-wide text-ink/70">← свайп →</p>
+      <div className="pointer-events-auto flex items-center gap-3">
+        {PAGE_LABELS.map((label, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <button
+              key={label}
+              type="button"
+              onClick={() => onSelect(index)}
+              className="flex h-11 w-11 items-center justify-center"
+              aria-label={`Перейти: ${label}`}
+              aria-current={isActive ? "page" : undefined}
             >
-              {isActive ? <span className="h-[5px] w-[5px] rounded-full bg-paper" /> : null}
-            </span>
-            <span className="pointer-events-none absolute right-6 hidden whitespace-nowrap bg-paper px-2.5 py-1 font-neucha text-sm opacity-0 paper-border-thin transition-all duration-200 group-hover:opacity-100 sm:block">
-              {label}
-            </span>
-          </button>
-        );
-      })}
-      <div className="mt-2 hidden origin-center translate-y-6 rotate-90 font-patrick text-[11px] tracking-wide opacity-40 sm:block">
-        листай
+              <span
+                className={`block h-3 w-3 rounded-full border-2 border-ink transition-transform ${
+                  isActive ? "scale-125 bg-ink" : "bg-paper"
+                }`}
+              />
+            </button>
+          );
+        })}
       </div>
     </nav>
   );

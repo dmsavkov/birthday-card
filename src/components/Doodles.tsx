@@ -30,16 +30,6 @@ export function DateRing({ className = "" }: { className?: string }) {
   );
 }
 
-export function ScrollArrow() {
-  return (
-    <svg viewBox="0 0 32 36" className="h-8 w-[26px] overflow-visible" aria-hidden="true">
-      <path d="M16 2 Q17 12 16 22" fill="none" stroke="#22201B" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 3" opacity="0.6" />
-      <path d="M10 20 L16 28 L22 20" fill="none" stroke="#22201B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 26 L16 34 L22 26" fill="none" stroke="#22201B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.5" />
-    </svg>
-  );
-}
-
 export function GreenRule({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 6" className={className} aria-hidden="true">
