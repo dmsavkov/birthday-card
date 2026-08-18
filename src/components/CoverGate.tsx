@@ -55,7 +55,11 @@ export function CoverGate({ progress, page1Ready, onOpen }: CoverGateProps) {
         <div className="absolute -bottom-2 -left-3 font-patrick text-sage">✦</div>
         <p className="font-caveat text-5xl font-bold leading-none">Приглашение</p>
         <p className="mt-3 font-neucha text-xl">22 августа · суббота</p>
-        <p className="mt-4 font-patrick text-[15px] leading-snug opacity-60">лучше включить звук :)</p>
+        <p className="mt-4 font-patrick text-[15px] leading-snug opacity-60">
+          лучше включить звук,
+          <br />
+          да и смотреть на компьютере :)
+        </p>
 
         {phase === "idle" ? (
           <button
