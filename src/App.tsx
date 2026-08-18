@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CoverGate } from "./components/CoverGate";
 import { NavDots } from "./components/NavDots";
 import { PageGarage } from "./components/PageGarage";
 import { PageHome } from "./components/PageHome";
@@ -7,7 +8,7 @@ import { SceneShell, scrollToScene } from "./components/SceneShell";
 
 export default function App() {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [soundUnlocked, setSoundUnlocked] = useState(false);
+  const [opened, setOpened] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const goTo = useCallback((index: number) => {
@@ -16,12 +17,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!opened) {
+      return;
+    }
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+      if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
         event.preventDefault();
         goTo(Math.min(2, activeIndex + 1));
       }
-      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+      if (event.key === "ArrowUp" || event.key === "PageUp") {
         event.preventDefault();
         goTo(Math.max(0, activeIndex - 1));
       }
@@ -29,24 +34,23 @@ export default function App() {
 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, goTo]);
+  }, [activeIndex, goTo, opened]);
 
   return (
-    <div className="relative h-[100svh] overflow-hidden bg-paper text-ink">
+    <div className="relative min-h-[100svh] bg-paper text-ink">
       <div className="grain" />
       <div className="grain-2" />
-
-      <SceneShell scrollerRef={scrollerRef} onActiveChange={setActiveIndex}>
-        <PageInvitation
-          active={activeIndex === 0}
-          soundUnlocked={soundUnlocked}
-          onUnlockSound={() => setSoundUnlocked(true)}
-        />
-        <PageGarage active={activeIndex === 1} soundUnlocked={soundUnlocked} />
-        <PageHome active={activeIndex === 2} soundUnlocked={soundUnlocked} />
-      </SceneShell>
+      <div className="vignette" />
 
       <NavDots activeIndex={activeIndex} onSelect={goTo} />
+
+      <SceneShell scrollerRef={scrollerRef} onActiveChange={setActiveIndex}>
+        <PageInvitation active={opened && activeIndex === 0} soundUnlocked={opened} />
+        <PageGarage active={opened && activeIndex === 1} soundUnlocked={opened} />
+        <PageHome active={opened && activeIndex === 2} soundUnlocked={opened} />
+      </SceneShell>
+
+      {opened ? null : <CoverGate onOpen={() => setOpened(true)} />}
     </div>
   );
 }

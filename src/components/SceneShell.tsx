@@ -34,24 +34,15 @@ export function SceneShell({ scrollerRef, onActiveChange, children }: SceneShell
       observer.observe(section);
     }
 
-    const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
-        return;
-      }
-      event.preventDefault();
-      root.scrollLeft += event.deltaY;
-    };
-
-    root.addEventListener("wheel", onWheel, { passive: false });
-
-    return () => {
-      observer.disconnect();
-      root.removeEventListener("wheel", onWheel);
-    };
+    return () => observer.disconnect();
   }, [onActiveChange, scrollerRef]);
 
   return (
-    <div ref={scrollerRef} className="scene-shell">
+    <div
+      ref={scrollerRef}
+      className="relative h-[100svh] w-full overflow-x-hidden overflow-y-auto"
+      style={{ scrollSnapType: "y mandatory", scrollBehavior: "smooth" }}
+    >
       {children}
     </div>
   );
@@ -59,5 +50,5 @@ export function SceneShell({ scrollerRef, onActiveChange, children }: SceneShell
 
 export function scrollToScene(scroller: HTMLDivElement | null, index: number): void {
   const section = scroller?.querySelectorAll<HTMLElement>("section.scene")[index];
-  section?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+  section?.scrollIntoView({ behavior: "smooth", block: "start" });
 }

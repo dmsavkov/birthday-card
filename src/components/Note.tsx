@@ -4,22 +4,27 @@ type NoteProps = {
   body: string;
   rotate: string;
   accent?: boolean;
+  echo?: boolean;
 };
 
-export function Note({ mark, title, body, rotate, accent = false }: NoteProps) {
+export function Note({ mark, title, body, rotate, accent = false, echo = false }: NoteProps) {
+  const background = accent ? "bg-honey/70" : echo ? "bg-paper" : "bg-white";
+
   return (
     <div
-      className={`w-[88%] paper-border px-3 py-1.5 shadow-stamp md:py-2 ${accent ? "bg-honey/80" : "bg-white/90"}`}
+      className={`paper-border ${background} px-3 py-2 shadow-stamp lg:px-4 lg:py-2.5`}
       style={{ transform: `rotate(${rotate})` }}
     >
-      <div className="flex items-start gap-2">
-        <span className="mt-0.5 font-patrick text-[15px] leading-none">{mark}</span>
-        <div className="min-w-0">
-          <p className={`font-neucha text-[15px] leading-tight md:text-[17px] ${accent ? "font-bold" : ""}`}>
+      <div className="flex gap-2.5">
+        <span className="mt-0.5 font-patrick text-base leading-none">{mark}</span>
+        <div className="flex min-w-0 flex-col">
+          <span className={`font-neucha text-[16px] leading-[1.15] lg:text-[18px] ${accent ? "font-bold" : ""}`}>
             {title}
-          </p>
+          </span>
           {body ? (
-            <p className="font-patrick text-[11px] leading-tight opacity-65 md:text-[12px]">{body}</p>
+            <span className="mt-0.5 whitespace-pre-line font-patrick text-[12px] leading-[1.25] opacity-70 lg:text-[13px]">
+              {body}
+            </span>
           ) : null}
         </div>
       </div>
