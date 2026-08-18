@@ -1,32 +1,44 @@
-import { garage, videoUrl } from "../content";
+import { garage } from "../content";
 import { GreenRule } from "./Doodles";
-import { LoopVideo } from "./LoopVideo";
+import { SmokeOverlay } from "./MotionOverlays";
 import { Note } from "./Note";
+import { VideoStage } from "./VideoStage";
 
 const ROTATIONS = ["-1.2deg", "0.9deg", "-0.7deg", "0.8deg", "-0.4deg", "-0.9deg", "1deg"];
 
 type PageGarageProps = {
+  src: string;
   active: boolean;
   soundUnlocked: boolean;
 };
 
-export function PageGarage({ active, soundUnlocked }: PageGarageProps) {
+export function PageGarage({ src, active, soundUnlocked }: PageGarageProps) {
   return (
-    <section className="scene relative flex flex-col bg-lawn/60 lg:flex-row">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(#81B29A 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
+    <section className="scene relative flex flex-col bg-lawn/80 pb-14 lg:flex-row">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        style={{ backgroundImage: "radial-gradient(#81B29A 1px, transparent 1px)", backgroundSize: "22px 22px" }}
+      />
 
-      <div className="h-[40svh] w-full shrink-0 overflow-hidden border-b-2 border-ink lg:h-full lg:w-[36%] lg:border-b-0 lg:border-r-2">
-        <LoopVideo src={videoUrl(2)} active={active} soundUnlocked={soundUnlocked} />
-      </div>
+      <VideoStage
+        src={src}
+        active={active}
+        soundUnlocked={soundUnlocked}
+        side="left"
+        objectPosition="center 78%"
+        overlay={<SmokeOverlay />}
+      />
 
-      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center overflow-y-auto px-5 py-4 lg:max-w-none lg:px-12 lg:py-8">
-        <h2 className="font-caveat text-[34px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(-1deg)" }}>
+      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 py-3 lg:max-w-none lg:px-12 lg:py-8">
+        <h2 className="font-caveat text-[30px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(-1deg)" }}>
           {garage.title}
         </h2>
-        <p className="mt-1 max-w-lg font-neucha text-[16px] leading-[1.25] opacity-70 lg:text-[18px]">{garage.subtitle}</p>
-        <GreenRule className="mt-2 h-[6px] w-[120px]" />
+        <p className="mt-1 line-clamp-2 max-w-lg font-neucha text-[14px] leading-[1.25] opacity-70 lg:line-clamp-none lg:text-[18px]">
+          {garage.subtitle}
+        </p>
+        <GreenRule className="mt-1.5 h-[6px] w-[120px]" />
 
-        <div className="mt-4 flex flex-col gap-2 lg:mt-5 lg:gap-2.5">
+        <div className="mt-3 flex flex-col items-start gap-1.5 lg:mt-5 lg:gap-2">
           {garage.notes.map((note, index) => (
             <Note
               key={note.title}
@@ -40,7 +52,7 @@ export function PageGarage({ active, soundUnlocked }: PageGarageProps) {
         </div>
 
         <p
-          className="mt-4 self-start bg-paper px-3 py-1.5 font-patrick text-[14px] opacity-80 paper-border-thin lg:text-[15px]"
+          className="mt-3 self-start bg-paper px-3 py-1 font-patrick text-[13px] opacity-80 paper-border-thin lg:mt-4 lg:text-[15px]"
           style={{ transform: "rotate(-0.8deg)" }}
         >
           {garage.footer}

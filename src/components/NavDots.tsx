@@ -8,7 +8,7 @@ type NavDotsProps = {
 export function NavDots({ activeIndex, onSelect }: NavDotsProps) {
   return (
     <nav
-      className="fixed right-3 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-4 sm:right-4"
+      className="fixed bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4 rounded-sm bg-paper/90 px-4 py-2 paper-border-thin sm:bottom-4"
       aria-label="Страницы приглашения"
     >
       {PAGE_LABELS.map((label, index) => {
@@ -18,26 +18,24 @@ export function NavDots({ activeIndex, onSelect }: NavDotsProps) {
             key={label}
             type="button"
             onClick={() => onSelect(index)}
-            className="group relative flex items-center justify-center"
+            className="group relative flex h-8 w-8 items-center justify-center"
             aria-label={`Перейти: ${label}`}
             aria-current={isActive ? "page" : undefined}
           >
             <span
-              className={`flex h-4 w-4 items-center justify-center paper-border-thin transition-all duration-300 ${
+              className={`flex h-3.5 w-3.5 items-center justify-center paper-border-thin transition-all duration-300 ${
                 isActive ? "scale-110 bg-ink" : "bg-paper hover:scale-110"
               }`}
             >
               {isActive ? <span className="h-[5px] w-[5px] rounded-full bg-paper" /> : null}
             </span>
-            <span className="pointer-events-none absolute right-6 hidden whitespace-nowrap bg-paper px-2.5 py-1 font-neucha text-sm opacity-0 paper-border-thin transition-all duration-200 group-hover:opacity-100 sm:block">
+            <span className="pointer-events-none absolute -top-8 hidden whitespace-nowrap bg-paper px-2 py-0.5 font-neucha text-xs opacity-0 paper-border-thin transition-all duration-200 group-hover:opacity-100 sm:block">
               {label}
             </span>
           </button>
         );
       })}
-      <div className="mt-2 hidden origin-center translate-y-6 rotate-90 font-patrick text-[11px] tracking-wide opacity-40 sm:block">
-        листай
-      </div>
+      <span className="hidden font-patrick text-[11px] tracking-wide opacity-40 sm:inline">листай ↓</span>
     </nav>
   );
 }

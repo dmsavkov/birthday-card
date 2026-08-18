@@ -5,6 +5,7 @@ type LoopVideoProps = {
   src: string;
   active: boolean;
   soundUnlocked: boolean;
+  objectPosition?: string;
   className?: string;
 };
 
@@ -12,6 +13,7 @@ export function LoopVideo({
   src,
   active,
   soundUnlocked,
+  objectPosition = "center",
   className = "",
 }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -51,10 +53,12 @@ export function LoopVideo({
       ref={ref}
       src={src}
       className={`h-full w-full object-cover ${className}`}
+      style={{ objectPosition }}
       loop
       playsInline
       preload="auto"
       muted
+      autoPlay={active}
       aria-hidden="true"
     />
   );

@@ -3,10 +3,11 @@ import { type ReactNode, type RefObject, useEffect } from "react";
 type SceneShellProps = {
   scrollerRef: RefObject<HTMLDivElement | null>;
   onActiveChange: (index: number) => void;
+  locked?: boolean;
   children: ReactNode;
 };
 
-export function SceneShell({ scrollerRef, onActiveChange, children }: SceneShellProps) {
+export function SceneShell({ scrollerRef, onActiveChange, locked = false, children }: SceneShellProps) {
   useEffect(() => {
     const root = scrollerRef.current;
     if (!root) {
@@ -40,7 +41,7 @@ export function SceneShell({ scrollerRef, onActiveChange, children }: SceneShell
   return (
     <div
       ref={scrollerRef}
-      className="relative h-[100svh] w-full overflow-x-hidden overflow-y-auto"
+      className={`scene-shell relative h-[100svh] w-full overflow-x-hidden ${locked ? "overflow-hidden" : "overflow-y-auto"}`}
       style={{ scrollSnapType: "y mandatory", scrollBehavior: "smooth" }}
     >
       {children}

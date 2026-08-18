@@ -1,25 +1,27 @@
-import { home, videoUrl } from "../content";
-import { LoopVideo } from "./LoopVideo";
+import { home } from "../content";
+import { HearthOverlay } from "./MotionOverlays";
 import { Note } from "./Note";
 import { Squiggle } from "./Doodles";
+import { VideoStage } from "./VideoStage";
 
-const ROTATIONS = ["-0.9deg", "0.8deg", "-0.6deg", "0.7deg", "-0.8deg", "0.6deg", "-0.5deg"];
+const ROTATIONS = ["-0.9deg", "0.8deg", "-0.6deg", "0.7deg", "-0.8deg", "0.6deg"];
 
 type PageHomeProps = {
+  src: string;
   active: boolean;
   soundUnlocked: boolean;
 };
 
-export function PageHome({ active, soundUnlocked }: PageHomeProps) {
+export function PageHome({ src, active, soundUnlocked }: PageHomeProps) {
   return (
-    <section className="scene relative flex flex-col bg-peach/80 lg:flex-row">
-      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center overflow-y-auto px-5 py-4 lg:order-1 lg:max-w-none lg:px-12 lg:py-8">
-        <h2 className="font-caveat text-[32px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(0.8deg)" }}>
+    <section className="scene relative flex flex-col bg-peach pb-14 lg:flex-row">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 py-3 lg:order-1 lg:max-w-none lg:px-12 lg:py-8">
+        <h2 className="font-caveat text-[28px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(0.8deg)" }}>
           {home.title}
         </h2>
-        <p className="mt-1 font-neucha text-[16px] leading-[1.2] opacity-70 lg:text-[18px]">{home.subtitle}</p>
+        <p className="mt-1 font-neucha text-[14px] leading-[1.2] opacity-70 lg:text-[18px]">{home.subtitle}</p>
 
-        <div className="mt-4 flex flex-col gap-2 lg:mt-5 lg:gap-2.5">
+        <div className="mt-3 flex flex-col items-start gap-1.5 lg:mt-5 lg:gap-2">
           {home.notes.map((note, index) => (
             <Note
               key={note.title}
@@ -30,34 +32,41 @@ export function PageHome({ active, soundUnlocked }: PageHomeProps) {
               echo={note.echo}
             />
           ))}
+          <p className="ml-2 font-patrick text-[12px] opacity-45 lg:text-[13px]">{home.watermelonEcho}</p>
         </div>
 
-        <div className="relative mt-5 self-center lg:mt-7">
-          <div
-            className="bg-white px-6 py-4 text-center paper-border shadow-stampLg"
-            style={{ transform: "rotate(1deg)" }}
-          >
-            <div className="font-caveat text-[28px] font-bold leading-[0.95] lg:text-[32px]">{home.closingTitle}</div>
-            <Squiggle className="mx-auto mt-2 h-[14px] w-[180px]" />
-            <p className="mt-2 max-w-sm font-neucha text-[16px] leading-[1.2] opacity-80 lg:text-[17px]">{home.closingBody}</p>
+        <div className="relative mt-3 self-center lg:mt-6">
+          <div className="bg-white px-5 py-3 text-center paper-border shadow-stampLg lg:px-6 lg:py-4" style={{ transform: "rotate(1deg)" }}>
+            <div className="font-caveat text-[24px] font-bold leading-[0.95] lg:text-[32px]">{home.closingTitle}</div>
+            <Squiggle className="mx-auto mt-1 h-[12px] w-[150px] lg:mt-2 lg:h-[14px] lg:w-[180px]" />
+            <p className="mt-1 max-w-sm font-neucha text-[14px] leading-[1.2] opacity-80 lg:mt-2 lg:text-[17px]">
+              {home.closingBody}
+            </p>
           </div>
           <div className="absolute -right-2 -top-3 rotate-12 text-base">♡</div>
-          <div className="absolute -bottom-2 -left-3 -rotate-[14deg] text-sm opacity-60">♡</div>
         </div>
 
-        <div className="mt-5 text-center font-patrick text-[13px] leading-[1.3] opacity-60 lg:text-[14px]" style={{ transform: "rotate(-0.4deg)" }}>
+        <div
+          className="mt-3 text-center font-patrick text-[12px] leading-[1.3] opacity-60 lg:mt-5 lg:text-[14px]"
+          style={{ transform: "rotate(-0.4deg)" }}
+        >
           <p>{home.ps}</p>
-          <p className="mt-1">
+          <p className="mt-0.5">
             форма одежды — <span className="bg-white px-1.5 py-0.5 paper-border-thin">как удобно</span>
           </p>
-          <p className="mt-3 font-caveat text-2xl text-ink opacity-90">{home.signature}</p>
-          <p className="mt-1 text-[12px] opacity-40">{home.mark}</p>
+          <p className="mt-2 font-caveat text-xl text-ink opacity-90 lg:text-2xl">{home.signature}</p>
+          <p className="mt-0.5 text-[12px] opacity-40">{home.mark}</p>
         </div>
       </div>
 
-      <div className="order-first h-[40svh] w-full shrink-0 overflow-hidden border-b-2 border-ink lg:order-2 lg:h-full lg:w-[36%] lg:border-b-0 lg:border-l-2">
-        <LoopVideo src={videoUrl(3)} active={active} soundUnlocked={soundUnlocked} />
-      </div>
+      <VideoStage
+        src={src}
+        active={active}
+        soundUnlocked={soundUnlocked}
+        side="right"
+        objectPosition="center 35%"
+        overlay={<HearthOverlay />}
+      />
     </section>
   );
 }

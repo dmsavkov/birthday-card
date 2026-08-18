@@ -5,9 +5,11 @@ import { PageGarage } from "./components/PageGarage";
 import { PageHome } from "./components/PageHome";
 import { PageInvitation } from "./components/PageInvitation";
 import { SceneShell, scrollToScene } from "./components/SceneShell";
+import { srcForPage, useVideoPreload } from "./lib/videoPreload";
 
 export default function App() {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const preload = useVideoPreload();
   const [opened, setOpened] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -42,15 +44,29 @@ export default function App() {
       <div className="grain-2" />
       <div className="vignette" />
 
-      <NavDots activeIndex={activeIndex} onSelect={goTo} />
+      {opened ? <NavDots activeIndex={activeIndex} onSelect={goTo} /> : null}
 
-      <SceneShell scrollerRef={scrollerRef} onActiveChange={setActiveIndex}>
-        <PageInvitation active={opened && activeIndex === 0} soundUnlocked={opened} />
-        <PageGarage active={opened && activeIndex === 1} soundUnlocked={opened} />
-        <PageHome active={opened && activeIndex === 2} soundUnlocked={opened} />
+      <SceneShell scrollerRef={scrollerRef} onActiveChange={setActiveIndex} locked={!opened}>
+        <PageInvitation
+          src={srcForPage(preload, 1)}
+          active={activeIndex === 0}
+          soundUnlocked={opened}
+        />
+        <PageGarage
+          src={srcForPage(preload, 2)}
+          active={opened && activeIndex === 1}
+          soundUnlocked={opened}
+        />
+        <PageHome
+          src={srcForPage(preload, 3)}
+          active={opened && activeIndex === 2}
+          soundUnlocked={opened}
+        />
       </SceneShell>
 
-      {opened ? null : <CoverGate onOpen={() => setOpened(true)} />}
+      {opened ? null : (
+        <CoverGate progress={preload.progress} page1Ready={preload.page1Ready} onOpen={() => setOpened(true)} />
+      )}
     </div>
   );
 }
