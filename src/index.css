@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-family: "Patrick Hand", cursive;
+  }
+
+  ::selection {
+    background: rgb(242 204 143 / 0.6);
+  }
+}
+
+@layer components {
+  .paper-border {
+    border: 2px solid #22201b;
+    border-radius: 2px 10px 3px 8px;
+  }
+
+  .paper-border-thin {
+    border: 1.5px solid #22201b;
+    border-radius: 2px 6px 2px 5px;
+  }
+
+  .scene {
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+.grain,
+.grain-2 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.grain {
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.grain-2 {
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(#22201b 0.6px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.07;
+  background: radial-gradient(80% 80% at 50% 10%, transparent 60%, #22201b 120%);
+}
+
+@keyframes bounceY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.bounce {
+  animation: bounceY 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounce {
+    animation: none;
+  }
+}
