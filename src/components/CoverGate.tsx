@@ -55,12 +55,13 @@ export function CoverGate({ progress, page1Ready, onOpen }: CoverGateProps) {
         <div className="absolute -bottom-2 -left-3 font-patrick text-sage">✦</div>
         <p className="font-caveat text-5xl font-bold leading-none">Приглашение</p>
         <p className="mt-3 font-neucha text-xl">22 августа · суббота</p>
+        <p className="mt-4 font-patrick text-[15px] leading-snug opacity-60">лучше включить звук :)</p>
 
         {phase === "idle" ? (
           <button
             type="button"
             onClick={handleOpen}
-            className="stamp-btn mt-10 inline-block bg-honey/80 px-6 py-2.5 font-neucha text-xl paper-border-thin shadow-stamp"
+            className="stamp-btn mt-8 inline-block bg-honey/80 px-6 py-2.5 font-neucha text-xl paper-border-thin shadow-stamp"
           >
             Открыть приглашение
           </button>

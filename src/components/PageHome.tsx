@@ -15,8 +15,8 @@ type PageHomeProps = {
 export function PageHome({ src, active, soundUnlocked }: PageHomeProps) {
   return (
     <section className="scene relative flex flex-col bg-peach pb-24 lg:flex-row">
-      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-center px-5 pb-3 pt-8 lg:order-1 lg:max-w-none lg:px-12 lg:pb-8 lg:pt-12">
-        <h2 className="font-caveat text-[28px] font-bold leading-[0.95] lg:text-[42px]" style={{ transform: "rotate(0.8deg)" }}>
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col justify-start bg-peach px-5 pb-3 pt-4 lg:order-1 lg:max-w-none lg:justify-center lg:bg-transparent lg:px-12 lg:pb-8 lg:pt-12">
+        <h2 className="shrink-0 font-caveat text-[28px] font-bold leading-none lg:text-[42px]" style={{ transform: "rotate(0.8deg)" }}>
           {home.title}
         </h2>
         <p className="mt-1 font-neucha text-[14px] leading-[1.2] opacity-70 lg:text-[18px]">{home.subtitle}</p>
