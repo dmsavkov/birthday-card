@@ -28,7 +28,7 @@ export function SceneShell({ scrollerRef, onActiveChange, locked = false, childr
           onActiveChange(index);
         }
       },
-      { root, threshold: 0.55 },
+      { root, threshold: 0.7 },
     );
 
     for (const section of sections) {
@@ -42,7 +42,7 @@ export function SceneShell({ scrollerRef, onActiveChange, locked = false, childr
     <div
       ref={scrollerRef}
       className={`scene-shell relative h-[100svh] w-full overflow-x-hidden ${locked ? "overflow-hidden" : "overflow-y-auto"}`}
-      style={{ scrollSnapType: "y mandatory", scrollBehavior: "smooth" }}
+      style={{ scrollSnapType: "y proximity", scrollBehavior: "smooth" }}
     >
       {children}
     </div>

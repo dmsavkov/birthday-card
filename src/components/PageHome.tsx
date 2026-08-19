@@ -54,7 +54,10 @@ export function PageHome({ src, active, soundUnlocked }: PageHomeProps) {
           <p className="mt-0.5">
             форма одежды — <span className="bg-white px-1.5 py-0.5 paper-border-thin">как удобно</span>
           </p>
-          <p className="mt-2 font-caveat text-xl text-ink opacity-90 lg:text-2xl">{home.signature}</p>
+          <p className="mt-2 font-caveat text-xl text-ink opacity-90 lg:text-2xl hidden lg:block">{home.signature}</p>
+          <p className="pointer-events-none absolute right-4 bottom-[78px] font-caveat text-xl text-ink opacity-90 lg:hidden">
+            {home.signature}
+          </p>
           <p className="mt-0.5 text-[12px] opacity-40">{home.mark}</p>
         </div>
       </div>
